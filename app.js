@@ -57,20 +57,15 @@ $$(".dlg__x").forEach(x => x.addEventListener("click", () => x.closest("dialog")
 $$("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 
 /* ---------- flavour compass ---------- */
-const FIL = data.fills.map(f => [f.n, Number(f.x), Number(f.y), f.img, f.b, lines(f.l), f.c || f.n]);
+const FIL = data.fills.map(f => [f.n, Number(f.x), Number(f.y), f.b, lines(f.l)]);
 const pad = $("#pad"), cherry = $("#cherry"), dots = $("#dots"), flist = $("#flist");
 dots.innerHTML = FIL.map((f, i) => `<button class="dot" data-i="${i}" style="left:${8 + f[1] * .84}%;top:${8 + f[2] * .84}%" aria-label="${escapeHTML(f[0])}"><span>${escapeHTML(f[0])}</span></button>`).join("");
 flist.innerHTML = FIL.map((f, i) => `<button data-i="${i}">${escapeHTML(f[0])}</button>`).join("");
 let cur = -1;
 function setFill(i) {
   if (i === cur) return; cur = i; const f = FIL[i];
-  $(".fill__ph").hidden = !f[3];
-  if (f[3]) {
-    $("#fillImg").src = f[3]; $("#fillImg").alt = `${f[6]}, начинка ${f[0]}`;
-  }
-  $("#fillName").textContent = `«${f[0]}»`; $("#fillBadge").textContent = f[4];
-  $("#fillLayers").innerHTML = f[5].map(x => `<li>${escapeHTML(x)}</li>`).join("");
-  $("#fillCap").textContent = f[3] ? `На фото: ${f[6].charAt(0).toLowerCase() + f[6].slice(1)} с этой начинкой.` : "";
+  $("#fillName").textContent = `«${f[0]}»`; $("#fillBadge").textContent = f[3];
+  $("#fillLayers").innerHTML = f[4].map(x => `<li>${escapeHTML(x)}</li>`).join("");
   $$(".dot").forEach((d, k) => d.classList.toggle("on", k === i));
   $$("#flist button").forEach((d, k) => d.classList.toggle("on", k === i));
 }
