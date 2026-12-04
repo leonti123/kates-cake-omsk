@@ -11,6 +11,7 @@
 <link rel="preload" href="fonts/nunito-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero-rasp.jpg">
 <link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="master.css">
 </head>
 <body>
 <div class="mock">Это макет сайта для группы «ТОРТ на ЗАКАЗ. СВАДЕБНЫЙ Торт. Омск». </div>
@@ -88,7 +89,7 @@
   <div class="wrap">
     <div class="head">
       <h2>Вкусовой компас</h2>
-      <p>На выбор 22 начинки. Передвиньте вишенку туда, где ваш вкус: посвежее или послаще, полегче или пошоколаднее.</p>
+      <p>Выберите начинку для торта. Передвиньте вишенку туда, где ваш вкус: посвежее или послаще, полегче или пошоколаднее.</p>
     </div>
     <div class="compass">
       <div class="pad" id="pad">
@@ -293,7 +294,7 @@
     <img src="img/logo-white.png" alt="Kate's cake, домашняя кондитерская" width="160" height="141" loading="lazy">
     <div><p>Омск, ул. Светловская, 2</p></div>
     <div><a href="tel:+79136719752">8 913 671-97-52</a><a href="tel:+73812909423">8 (3812) 909-423</a></div>
-    <div><a href="https://vk.ru/club222374340" target="_blank" rel="noopener">Группа ВКонтакте</a><a href="#order">Оставить заявку</a></div>
+    <div><a href="https://vk.ru/club222374340" target="_blank" rel="noopener">Группа ВКонтакте</a><a href="#order">Оставить заявку</a><button type="button" class="master-open" id="master-open">Вход для мастера</button></div>
   </div>
 </footer>
 
@@ -314,6 +315,9 @@
 </dialog>
 <dialog class="lb" id="lb"><button class="dlg__x" aria-label="Закрыть">×</button><img id="lbImg" src="" alt=""></dialog>
 
-<script src="app.js?v=2"></script>
+<script>document.write('<script src="data.js?v=' + Math.floor(Date.now()/60000) + '"><\/script>')</script>
+<script src="content.js"></script>
+<script src="app.js?v=3"></script>
+<script src="master.js"></script>
 </body>
 </html>
