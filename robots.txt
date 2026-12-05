@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /*?master
+Sitemap: https://katescake.ru/sitemap.xml
