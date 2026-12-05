@@ -374,7 +374,8 @@ h3{font-size:22px;font-weight:700}
 .sec--master{background:var(--butter)}
 .master{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
 .master__card{background:var(--pink);border-radius:50% 50% 28px 28px/36% 36% 28px 28px;padding:60px 40px 30px;text-align:center;box-shadow:var(--sh);border:6px solid #fff}
-.master__card img{width:78%;margin:0 auto}
+.master__card{position:relative;padding:0;overflow:visible;background:#3a3434}
+.master__pic{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:50% 20%;border-radius:50% 50% 22px 22px/36% 36% 22px 22px}
 .master__ph{margin:20px 0 0;font-size:14px;color:var(--choc2);background:rgba(255,255,255,.7);border-radius:12px;padding:8px}
 .master__tx>p{font-size:18px}
 .dips{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px}
@@ -562,7 +563,7 @@ h3{font-size:22px;font-weight:700}
   .corp__row{display:flex;overflow-x:auto;gap:10px;margin-right:-14px;padding-bottom:6px;scroll-snap-type:x mandatory}
   .corp figure{flex:0 0 44%;scroll-snap-align:start}
   .wed__facts b{flex:0 0 118px;font-size:19px;white-space:nowrap}
-  .master__card{max-width:250px;margin:0 auto;padding:40px 24px 18px}
+  .master__card{max-width:250px;margin:0 auto}
   .master__ph{font-size:12px}
   .map{min-height:470px}
   .revs:not(.all) .rev:nth-child(n+6){display:none}
