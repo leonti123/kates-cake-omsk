@@ -144,6 +144,7 @@ form.addEventListener("submit", async e => {
   try {
     const r = await fetch(LEAD_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)});
     if (!r.ok || (await r.json()).ok !== true) throw new Error("lead");
+    if (!payload.website) window.ym?.(114896914, "reachGoal", "lead");
     form.reset(); sent.hidden = false;
   } catch { failed.hidden = false; }
   finally { sendBtn.textContent = "Отправить заявку"; sendBtn.disabled = false; }
@@ -153,3 +154,13 @@ form.addEventListener("submit", async e => {
 const fab = $(".fab");
 const fabTick = () => { const o = $("#order").getBoundingClientRect(); fab.classList.toggle("show", scrollY > 900 && o.top > innerHeight * .6); };
 addEventListener("scroll", fabTick, {passive: true}); fabTick();
+
+/* ---------- Metrica: clicks on contacts ---------- */
+document.addEventListener("click", event => {
+  const link = event.target.closest("a[href]");
+  if (!link) return;
+  const vkChat = ["vk.ru", "vk.com"].includes(link.hostname) && link.pathname === "/im";
+  if (link.protocol === "tel:" || vkChat || ["max.ru", "vk.me", "wa.me", "t.me"].includes(link.hostname)) {
+    window.ym?.(114896914, "reachGoal", "contact");
+  }
+});
